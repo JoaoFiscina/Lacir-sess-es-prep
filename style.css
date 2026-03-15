@@ -38,6 +38,7 @@ body {
     radial-gradient(circle at top right, rgba(221, 243, 228, 0.85), transparent 22%),
     linear-gradient(180deg, #fcfffd 0%, #ffffff 18%, #fafffb 100%);
   line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
@@ -237,7 +238,8 @@ button {
 
 .button:focus-visible,
 .clue-button:focus-visible,
-.crossword-input:focus-visible {
+.crossword-input:focus-visible,
+.mobile-proxy-input:focus-visible {
   outline: 3px solid rgba(78, 158, 102, 0.22);
   outline-offset: 2px;
 }
@@ -458,6 +460,38 @@ button {
   min-height: 1.8rem;
 }
 
+.mobile-entry {
+  display: none;
+}
+
+.mobile-entry__label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-strong);
+}
+
+.mobile-proxy-input {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.mobile-entry__hint {
+  margin: 0.6rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
 .board-shell {
   margin: 1.15rem 0 1rem;
   padding: 1rem;
@@ -465,6 +499,9 @@ button {
   background: linear-gradient(180deg, #ffffff 0%, #f9fcfa 100%);
   border: 1px solid var(--border);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x pan-y;
 }
 
 .crossword-grid {
@@ -488,6 +525,7 @@ button {
     border-color 140ms ease,
     transform 140ms ease,
     box-shadow 140ms ease;
+  scroll-snap-align: center;
 }
 
 .crossword-cell--block {
@@ -535,7 +573,7 @@ button {
   text-align: center;
   text-transform: uppercase;
   color: var(--text);
-  font-size: clamp(0.86rem, 1.5vw, 1.02rem);
+  font-size: 1rem;
   font-weight: 700;
   caret-color: var(--green-strong);
   border-radius: inherit;
@@ -678,6 +716,10 @@ button {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --cell-size: 2.15rem;
+  }
+
   .hero {
     padding-top: 1rem;
   }
@@ -729,7 +771,34 @@ button {
   }
 
   .board-shell {
-    padding: 0.75rem;
+    padding: 0.8rem;
+    margin-inline: -0.2rem;
+  }
+
+  .mobile-entry {
+    display: block;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, #ffffff 0%, var(--green-soft) 100%);
+    border: 1px solid var(--border);
+  }
+
+  .crossword-grid {
+    gap: 0.22rem;
+  }
+
+  .crossword-cell {
+    border-radius: 12px;
+  }
+
+  .crossword-input {
+    font-size: 1rem;
+    caret-color: transparent;
+  }
+
+  .clue-button {
+    padding: 1rem;
   }
 }
 

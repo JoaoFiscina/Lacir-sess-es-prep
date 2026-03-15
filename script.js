@@ -117,6 +117,9 @@ const checkButton = document.querySelector("#check-btn");
 const hintButton = document.querySelector("#hint-btn");
 const revealButton = document.querySelector("#reveal-btn");
 const resetButton = document.querySelector("#reset-btn");
+const mobileProxyInput = document.querySelector("#mobile-proxy");
+const mobileEntryHintElement = document.querySelector("#mobile-entry-hint");
+const mobileModeQuery = window.matchMedia("(max-width: 720px), (pointer: coarse)");
 
 const cellMap = new Map();
 const inputMap = new Map();
@@ -138,6 +141,53 @@ function normalizeText(value) {
 
 function getCellKey(row, col) {
   return `${row}-${col}`;
+}
+
+function isMobileTypingMode() {
+  return mobileModeQuery.matches;
+}
+
+function getSelectedEntry() {
+  return crosswordEntries.find((item) => item.id === selectedEntryId) ?? null;
+}
+
+function getEntryProgress(entry) {
+  const correctLetters = entry.cells.filter((key) => cellMap.get(key).value === cellMap.get(key).solution)
+    .length;
+  return `${correctLetters}/${entry.cells.length}`;
+}
+
+function updateMobileTypingHint(entry = getSelectedEntry()) {
+  if (!mobileEntryHintElement) {
+    return;
+  }
+
+  if (!entry) {
+    mobileEntryHintElement.textContent =
+      "Toque em uma casa e siga digitando sem perder o teclado.";
+    return;
+  }
+
+  const directionLabel = entry.direction === "across" ? "horizontal" : "vertical";
+  mobileEntryHintElement.textContent = `${entry.number} ${directionLabel} • ${getEntryProgress(entry)} letras corretas.`;
+}
+
+function focusTypingTarget() {
+  if (!currentCellKey) {
+    return;
+  }
+
+  if (isMobileTypingMode()) {
+    mobileProxyInput?.focus({ preventScroll: true });
+    if (mobileProxyInput) {
+      mobileProxyInput.value = "";
+    }
+    return;
+  }
+
+  const input = inputMap.get(currentCellKey);
+  input?.focus();
+  input?.select();
 }
 
 function buildCrosswordData() {
@@ -262,6 +312,8 @@ function renderGrid(size) {
       input.maxLength = 1;
       input.inputMode = "text";
       input.autocomplete = "off";
+      input.autocapitalize = "characters";
+      input.autocorrect = "off";
       input.spellcheck = false;
       input.className = "crossword-input";
       input.setAttribute(
@@ -321,6 +373,73 @@ function createClueItem(entry) {
   return listItem;
 }
 
+function setCellValue(key, value) {
+  const normalizedValue = normalizeText(value).slice(0, 1);
+  const cell = cellMap.get(key);
+  const input = inputMap.get(key);
+
+  if (!cell || !input) {
+    return;
+  }
+
+  cell.value = normalizedValue;
+  input.value = normalizedValue;
+  clearValidationState(key);
+}
+
+function writeCharacter(key, rawValue) {
+  const normalizedValue = normalizeText(rawValue).slice(0, 1);
+
+  if (!normalizedValue) {
+    return;
+  }
+
+  setCellValue(key, normalizedValue);
+  updateProgress();
+
+  const nextKey = getAdjacentKey(key, 1);
+  currentCellKey = nextKey ?? key;
+  updateHighlights();
+  updateMobileTypingHint();
+
+  if (isMobileTypingMode()) {
+    focusTypingTarget();
+  } else if (nextKey) {
+    inputMap.get(nextKey)?.focus();
+    inputMap.get(nextKey)?.select();
+  }
+}
+
+function eraseCurrentOrPreviousCell(key) {
+  const cell = cellMap.get(key);
+
+  if (!cell) {
+    return;
+  }
+
+  if (cell.value) {
+    setCellValue(key, "");
+    currentCellKey = key;
+  } else {
+    const previousKey = getAdjacentKey(key, -1);
+
+    if (!previousKey) {
+      return;
+    }
+
+    setCellValue(previousKey, "");
+    currentCellKey = previousKey;
+  }
+
+  updateHighlights();
+  updateProgress();
+  updateMobileTypingHint();
+
+  if (isMobileTypingMode()) {
+    focusTypingTarget();
+  }
+}
+
 function selectEntry(entryId, preferredDirection = null, moveFocus = false) {
   const entry = crosswordEntries.find((item) => item.id === entryId);
 
@@ -340,10 +459,10 @@ function selectEntry(entryId, preferredDirection = null, moveFocus = false) {
 
   updateHighlights();
   updateMeta(entry);
+  updateMobileTypingHint(entry);
 
   if (moveFocus && currentCellKey) {
-    inputMap.get(currentCellKey)?.focus();
-    inputMap.get(currentCellKey)?.select();
+    focusTypingTarget();
   }
 }
 
@@ -398,6 +517,13 @@ function handleCellFocus(key) {
   } else {
     currentCellKey = key;
     updateHighlights();
+    updateMobileTypingHint();
+  }
+
+  if (isMobileTypingMode()) {
+    window.setTimeout(() => {
+      focusTypingTarget();
+    }, 0);
   }
 }
 
@@ -434,47 +560,21 @@ function handleCellClick(key) {
 function handleInput(event, key) {
   const input = event.target;
   const normalizedValue = normalizeText(input.value).slice(0, 1);
-  input.value = normalizedValue;
-  const cell = cellMap.get(key);
-  cell.value = normalizedValue;
 
-  clearValidationState(key);
-  updateProgress();
-
-  if (normalizedValue) {
-    const nextKey = getAdjacentKey(key, 1);
-
-    if (nextKey) {
-      currentCellKey = nextKey;
-      inputMap.get(nextKey)?.focus();
-      inputMap.get(nextKey)?.select();
-    }
+  if (!normalizedValue) {
+    setCellValue(key, "");
+    updateProgress();
+    updateMobileTypingHint();
+    return;
   }
+
+  writeCharacter(key, normalizedValue);
 }
 
 function handleKeydown(event, key) {
-  const input = event.target;
-
   if (event.key === "Backspace") {
-    if (input.value) {
-      input.value = "";
-      cellMap.get(key).value = "";
-      clearValidationState(key);
-      updateProgress();
-      event.preventDefault();
-      return;
-    }
-
-    const previousKey = getAdjacentKey(key, -1);
-
-    if (previousKey) {
-      event.preventDefault();
-      currentCellKey = previousKey;
-      const previousInput = inputMap.get(previousKey);
-      previousInput?.focus();
-      previousInput?.select();
-    }
-
+    eraseCurrentOrPreviousCell(key);
+    event.preventDefault();
     return;
   }
 
@@ -500,10 +600,10 @@ function handleKeydown(event, key) {
         selectEntry(targetEntry.id, targetEntry.direction, false);
       } else {
         updateHighlights();
+        updateMobileTypingHint();
       }
 
-      inputMap.get(nextKey)?.focus();
-      inputMap.get(nextKey)?.select();
+      focusTypingTarget();
     }
   }
 }
@@ -662,7 +762,11 @@ function revealLetter() {
   currentCellKey = targetKey;
   updateHighlights();
   updateProgress();
+  updateMobileTypingHint(entry);
   feedbackElement.textContent = "Uma letra foi revelada na palavra selecionada.";
+  if (isMobileTypingMode()) {
+    focusTypingTarget();
+  }
 }
 
 function revealAll() {
@@ -675,6 +779,7 @@ function revealAll() {
   });
 
   updateProgress();
+  updateMobileTypingHint();
   feedbackElement.textContent = "Todas as respostas foram reveladas.";
 }
 
@@ -696,6 +801,11 @@ function resetCrossword() {
 
   currentCellKey = firstEntry.cells[0];
   selectEntry(firstEntry.id, firstEntry.direction, false);
+  updateMobileTypingHint(firstEntry);
+
+  if (isMobileTypingMode()) {
+    focusTypingTarget();
+  }
 }
 
 function ensureSelection() {
@@ -710,11 +820,69 @@ function ensureSelection() {
   selectEntry(firstEntry.id, firstEntry.direction, false);
 }
 
+function handleMobileProxyBeforeInput(event) {
+  if (!isMobileTypingMode()) {
+    return;
+  }
+
+  ensureSelection();
+
+  if (event.inputType === "deleteContentBackward") {
+    event.preventDefault();
+    eraseCurrentOrPreviousCell(currentCellKey);
+    return;
+  }
+
+  if (event.inputType === "insertText") {
+    const normalizedValue = normalizeText(event.data ?? "").slice(0, 1);
+
+    if (!normalizedValue) {
+      event.preventDefault();
+      return;
+    }
+
+    event.preventDefault();
+    writeCharacter(currentCellKey, normalizedValue);
+  }
+}
+
+function handleMobileProxyInput() {
+  if (mobileProxyInput) {
+    mobileProxyInput.value = "";
+  }
+}
+
+function handleMobileProxyKeydown(event) {
+  if (!isMobileTypingMode()) {
+    return;
+  }
+
+  ensureSelection();
+
+  if (event.key === "Backspace") {
+    event.preventDefault();
+    eraseCurrentOrPreviousCell(currentCellKey);
+    return;
+  }
+
+  const normalizedValue = normalizeText(event.key).slice(0, 1);
+
+  if (normalizedValue) {
+    event.preventDefault();
+    writeCharacter(currentCellKey, normalizedValue);
+  }
+}
+
 function bindControls() {
   checkButton.addEventListener("click", checkAnswers);
   hintButton.addEventListener("click", revealLetter);
   revealButton.addEventListener("click", revealAll);
   resetButton.addEventListener("click", resetCrossword);
+
+  mobileProxyInput?.addEventListener("beforeinput", handleMobileProxyBeforeInput);
+  mobileProxyInput?.addEventListener("input", handleMobileProxyInput);
+  mobileProxyInput?.addEventListener("keydown", handleMobileProxyKeydown);
+  mobileProxyInput?.addEventListener("focus", ensureSelection);
 }
 
 function initializeCrossword() {
