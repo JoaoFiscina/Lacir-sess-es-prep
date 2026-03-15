@@ -1,0 +1,765 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f9fcfa;
+  --green-soft: #eaf7ef;
+  --green-soft-2: #ddf3e4;
+  --green: #7bc58d;
+  --green-strong: #4e9e66;
+  --text: #111111;
+  --text-soft: #5f5f5f;
+  --border: #d9e8dd;
+  --shadow: 0 18px 50px rgba(78, 158, 102, 0.08);
+  --shadow-soft: 0 10px 24px rgba(17, 17, 17, 0.05);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --container: 1160px;
+  --cell-size: clamp(1.08rem, 2.2vw, 2.15rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(123, 197, 141, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(221, 243, 228, 0.85), transparent 22%),
+    linear-gradient(180deg, #fcfffd 0%, #ffffff 18%, #fafffb 100%);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin: 0 auto;
+}
+
+.hero {
+  position: relative;
+  overflow: clip;
+  padding: 2rem 0 1.75rem;
+}
+
+.hero__glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.hero__glow--left {
+  top: 2rem;
+  left: -5rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(123, 197, 141, 0.22);
+}
+
+.hero__glow--right {
+  top: 5rem;
+  right: -4rem;
+  width: 15rem;
+  height: 15rem;
+  background: rgba(221, 243, 228, 0.8);
+}
+
+.hero__content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.hero__copy,
+.hero__panel,
+.message-card,
+.info-card,
+.action-card,
+.crossword-card,
+.clues-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(217, 232, 221, 0.95);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.hero__copy {
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.eyebrow,
+.section-heading__eyebrow,
+.panel__label,
+.info-card__tag,
+.progress-card__label,
+.mini-card__title,
+.notice-pill__label {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-strong);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 1.35rem;
+}
+
+.brand-lockup__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-strong) 100%);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brand-lockup__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.hero h1,
+.section-heading h2,
+.action-card h2,
+.crossword-card h3,
+.clues-card h3,
+.hero__panel h2 {
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 4.3rem);
+  max-width: 11ch;
+}
+
+.hero__lead,
+.hero__support,
+.section-heading__text,
+.action-card p,
+.info-card p,
+.message-card p,
+.footer p {
+  color: var(--text-soft);
+}
+
+.hero__lead {
+  margin: 1.3rem 0 0.8rem;
+  font-size: 1.1rem;
+  max-width: 60ch;
+}
+
+.hero__support {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.hero__actions,
+.action-card__buttons,
+.crossword-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__actions {
+  margin-top: 1.65rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.2rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible,
+.clue-button:focus-visible,
+.crossword-input:focus-visible {
+  outline: 3px solid rgba(78, 158, 102, 0.22);
+  outline-offset: 2px;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-strong) 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(78, 158, 102, 0.22);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  box-shadow: 0 18px 32px rgba(78, 158, 102, 0.28);
+}
+
+.button--secondary,
+.button--ghost {
+  background: #ffffff;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible,
+.button--ghost:hover,
+.button--ghost:focus-visible {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.hero__panel {
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.hero__panel h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.panel__grid,
+.info-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mini-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.mini-card strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.notice-pill {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--green-soft) 0%, #f7fcf8 100%);
+  border: 1px solid var(--border);
+}
+
+.notice-pill strong {
+  display: block;
+  font-size: 1.06rem;
+}
+
+.section {
+  padding: 1.2rem 0 2.3rem;
+}
+
+.section--compact {
+  padding-top: 0;
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 3.3vw, 3rem);
+}
+
+.section-heading__text {
+  margin: 0.55rem 0 0;
+  max-width: 62ch;
+}
+
+.message-card,
+.action-card,
+.crossword-card,
+.clues-card {
+  border-radius: var(--radius-xl);
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+
+.message-card {
+  max-width: 960px;
+}
+
+.message-card p {
+  margin: 0.9rem 0 0;
+  font-size: 1.04rem;
+}
+
+.info-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.info-card {
+  border-radius: var(--radius-lg);
+  padding: 1.3rem;
+  grid-column: span 4;
+}
+
+.info-card--wide {
+  grid-column: span 5;
+}
+
+.info-card--notice {
+  background: linear-gradient(135deg, rgba(221, 243, 228, 0.7) 0%, #ffffff 100%);
+  grid-column: span 3;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.info-card p {
+  margin: 0.65rem 0 0;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.action-card h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 0.45rem;
+}
+
+.crossword-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.crossword-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.progress-card {
+  min-width: 9.2rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--green-soft);
+  border: 1px solid var(--border);
+  text-align: right;
+}
+
+.progress-card strong {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.progress-bar {
+  height: 0.7rem;
+  margin: 1rem 0 0.85rem;
+  border-radius: 999px;
+  background: #eef5f0;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-strong) 100%);
+  transition: width 180ms ease;
+}
+
+.crossword-meta,
+.crossword-feedback {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.crossword-meta {
+  min-height: 1.8rem;
+}
+
+.board-shell {
+  margin: 1.15rem 0 1rem;
+  padding: 1rem;
+  border-radius: calc(var(--radius-lg) + 2px);
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcfa 100%);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.crossword-grid {
+  display: grid;
+  grid-template-columns: repeat(18, var(--cell-size));
+  grid-template-rows: repeat(18, var(--cell-size));
+  gap: 0.18rem;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.crossword-cell {
+  position: relative;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.crossword-cell--block {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.crossword-cell--active {
+  background: var(--green-soft);
+  border-color: rgba(78, 158, 102, 0.45);
+}
+
+.crossword-cell--current {
+  background: rgba(123, 197, 141, 0.32);
+  border-color: var(--green-strong);
+  box-shadow: 0 0 0 1px rgba(78, 158, 102, 0.16);
+  transform: translateY(-1px);
+}
+
+.crossword-cell--correct {
+  background: rgba(123, 197, 141, 0.2);
+}
+
+.crossword-cell--wrong {
+  background: rgba(245, 213, 213, 0.8);
+  border-color: rgba(199, 82, 82, 0.28);
+}
+
+.crossword-cell__number {
+  position: absolute;
+  top: 0.14rem;
+  left: 0.18rem;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: var(--text-soft);
+  user-select: none;
+}
+
+.crossword-input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  font-size: clamp(0.86rem, 1.5vw, 1.02rem);
+  font-weight: 700;
+  caret-color: var(--green-strong);
+  border-radius: inherit;
+}
+
+.crossword-input::selection {
+  background: rgba(123, 197, 141, 0.22);
+}
+
+.clues-card__header {
+  margin-bottom: 0.85rem;
+}
+
+.clue-columns {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.clue-group h4 {
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+}
+
+.clue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.clue-button {
+  width: 100%;
+  padding: 0.9rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  text-align: left;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.clue-button:hover,
+.clue-button:focus-visible {
+  border-color: rgba(78, 158, 102, 0.45);
+  background: var(--green-soft);
+  transform: translateY(-1px);
+}
+
+.clue-button--active {
+  background: var(--green-soft);
+  border-color: var(--green-strong);
+  box-shadow: 0 10px 20px rgba(78, 158, 102, 0.1);
+}
+
+.clue-button__index {
+  display: inline-block;
+  min-width: 2rem;
+  font-weight: 800;
+  color: var(--green-strong);
+}
+
+.clue-button__text {
+  color: var(--text-soft);
+}
+
+.footer {
+  padding: 1rem 0 2.2rem;
+}
+
+.footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-lockup__mark--footer {
+  margin-bottom: 0.65rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer__reminder {
+  min-width: 16rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--green-soft);
+  border: 1px solid var(--border);
+}
+
+.footer__reminder span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-strong);
+  margin-bottom: 0.25rem;
+}
+
+.fade-up {
+  animation: fade-up 650ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+.fade-up--delay {
+  animation-delay: 110ms;
+}
+
+.fade-up--delay-2 {
+  animation-delay: 180ms;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero__content,
+  .crossword-layout,
+  .action-card {
+    grid-template-columns: 1fr;
+  }
+
+  .action-card {
+    align-items: flex-start;
+  }
+
+  .info-card,
+  .info-card--wide,
+  .info-card--notice {
+    grid-column: span 6;
+  }
+
+  .footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer__reminder {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .container {
+    width: min(calc(100% - 1.1rem), var(--container));
+  }
+
+  .hero__copy,
+  .hero__panel,
+  .message-card,
+  .action-card,
+  .crossword-card,
+  .clues-card {
+    padding: 1.2rem;
+    border-radius: 24px;
+  }
+
+  .panel__grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card,
+  .info-card--wide,
+  .info-card--notice {
+    grid-column: auto;
+  }
+
+  .crossword-card__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .progress-card {
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+  }
+
+  .crossword-controls,
+  .action-card__buttons,
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .board-shell {
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
