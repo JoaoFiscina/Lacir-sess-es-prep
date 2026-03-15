@@ -125,6 +125,8 @@ const cellElementMap = new Map();
 let selectedEntryId = null;
 let selectedDirection = "across";
 let currentCellKey = null;
+let pointerDownKey = null;
+let recentlyFocusedKey = null;
 
 function normalizeText(value) {
   return value
@@ -268,6 +270,9 @@ function renderGrid(size) {
       );
 
       input.addEventListener("focus", () => handleCellFocus(key));
+      input.addEventListener("pointerdown", () => {
+        pointerDownKey = key;
+      });
       input.addEventListener("click", () => handleCellClick(key));
       input.addEventListener("input", (event) => handleInput(event, key));
       input.addEventListener("keydown", (event) => handleKeydown(event, key));
@@ -378,6 +383,10 @@ function handleCellFocus(key) {
     return;
   }
 
+  if (pointerDownKey === key) {
+    recentlyFocusedKey = key;
+  }
+
   if (!selectedEntryId || !cell.entries.includes(selectedEntryId)) {
     const preferredId =
       cell.entries.find((entryId) => {
@@ -399,15 +408,25 @@ function handleCellClick(key) {
     return;
   }
 
+  if (recentlyFocusedKey === key) {
+    recentlyFocusedKey = null;
+    pointerDownKey = null;
+    currentCellKey = key;
+    handleCellFocus(key);
+    return;
+  }
+
   if (cell.entries.length > 1 && currentCellKey === key) {
     const currentIndex = cell.entries.indexOf(selectedEntryId);
     const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % cell.entries.length;
     const nextEntry = crosswordEntries.find((item) => item.id === cell.entries[nextIndex]);
     currentCellKey = key;
     selectEntry(nextEntry.id, nextEntry.direction, false);
+    pointerDownKey = null;
     return;
   }
 
+  pointerDownKey = null;
   currentCellKey = key;
   handleCellFocus(key);
 }
