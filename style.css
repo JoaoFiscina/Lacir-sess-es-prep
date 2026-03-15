@@ -282,6 +282,11 @@ button {
   font-size: clamp(1.8rem, 2.8vw, 2.5rem);
 }
 
+.hero__panel-text {
+  margin: 0;
+  color: var(--text-soft);
+}
+
 .panel__grid,
 .info-grid {
   display: grid;
@@ -608,13 +613,14 @@ button {
 .footer__content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1.5rem;
   padding: 1.2rem 1.4rem;
   border-radius: var(--radius-xl);
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-soft);
+  text-align: center;
 }
 
 .brand-lockup__mark--footer {
@@ -623,24 +629,6 @@ button {
 
 .footer p {
   margin: 0;
-}
-
-.footer__reminder {
-  min-width: 16rem;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-lg);
-  background: var(--green-soft);
-  border: 1px solid var(--border);
-}
-
-.footer__reminder span {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green-strong);
-  margin-bottom: 0.25rem;
 }
 
 .fade-up {
@@ -686,12 +674,6 @@ button {
 
   .footer__content {
     flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer__reminder {
-    min-width: 0;
-    width: 100%;
   }
 }
 
